@@ -1,0 +1,22 @@
+# Deploy no Render (render.com). SQLite precisa de disco persistente, que exige plano pago.
+services:
+  - type: web
+    name: confraternizacao-cunha-bueno
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/resumo
+    disk:
+      name: dados
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /var/data/confraternizacao.db
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
